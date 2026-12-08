@@ -1,0 +1,16 @@
+{
+  "name": "Adanu's Guitar",
+  "short_name": "Adanu Guitar",
+  "description": "Guitar practice buddy: tuner, note game, chord checker and a step-by-step song lesson.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ECE7DF",
+  "theme_color": "#FF7A1A",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

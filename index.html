@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adanu's Guitar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Adanu Guitar">
+<meta name="theme-color" content="#ECE7DF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1720" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+/* VOICE: a friendly practice buddy — short words, big targets, quick praise.
+   IDEA: a pedalboard. Each mode is a stompbox with its own colour.
+   PICTURE: the working tools themselves (tuner gauge, fretboard, chord charts).
+   COLOUR+TYPE: warm board grey, ink, four pedal colours; SF Pro Rounded.
+   LAYOUT: header bar, one main column, two columns on iPad landscape. */
+:root{color-scheme:light dark;
+--bg:#ECE7DF;--card:#FFFDF9;--card2:#F5F1EA;--ink:#1F1B24;--soft:#6B6470;--line:#DDD6CC;--wood:#F7EBDD;--str:#8A7F75;--sh:#D3CBC0;
+--teal:#0FA3A0;--sun:#F2B705;--pink:#EE4B73;--orange:#FF7A1A;--good:#22A55B;--warn:#E8890C;--bad:#D9445A;
+--r:22px;--shadow:0 2px 0 var(--sh),0 10px 24px -14px rgba(0,0,0,.35)}
+@media (prefers-color-scheme:dark){:root{--bg:#1A1720;--card:#25212C;--card2:#2E2936;--ink:#F4EFE8;--soft:#A9A1AE;--line:#3A3442;--wood:#3A2E2A;--str:#B9AEA3;--sh:#0E0C11}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.45 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;min-height:100vh;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}h2{font-size:26px;font-weight:800}h3{font-size:19px;font-weight:750}
+p{margin:.3em 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px max(3vw,14px);background:var(--bg);border-bottom:1px solid var(--line)}
+.top .back{width:48px;height:48px;border-radius:14px;border:0;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center}
+.top .back[hidden]{display:none}
+.top .ttl{flex:1;font-weight:800;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mic{display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-radius:24px;border:0;background:var(--card);box-shadow:var(--shadow);font-weight:700;font-size:15px;white-space:nowrap}
+.mic .bars{display:flex;gap:3px;align-items:flex-end;height:20px}
+.mic .bars i{width:5px;border-radius:2px;background:var(--line);height:30%}
+.mic.on .bars i.lit{background:var(--teal)}
+.capo-badge{font-size:13px;font-weight:800;padding:4px 10px;border-radius:12px;background:var(--orange);color:#fff;white-space:nowrap}
+main{max-width:1180px;margin:0 auto;padding:18px max(3vw,14px) 60px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:16px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;box-shadow:var(--shadow)}
+.btn.alt{background:var(--card2);color:var(--ink)}
+.btn.teal{background:var(--teal);color:#fff}.btn.pink{background:var(--pink);color:#fff}.btn.orange{background:var(--orange);color:#fff}.btn.sun{background:var(--sun);color:#1F1B24}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible,.chip:focus-visible,.tile:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}.chip[aria-pressed=true] .stars .off{color:currentColor;opacity:.25}
+.soft{color:var(--soft)}.small{font-size:14px}
+.stars{color:var(--sun);letter-spacing:2px;font-size:16px;white-space:nowrap}
+.stars .off{color:var(--line)}
+.two{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.stack{display:grid;gap:14px}
+.fb{border-radius:18px;padding:18px;text-align:center;font-weight:800;font-size:24px;background:var(--card2);min-height:84px;display:grid;place-items:center;transition:background .2s}
+.fb.good{background:var(--good);color:#fff}.fb.warn{background:var(--warn);color:#fff}.fb.bad{background:var(--bad);color:#fff}
+.fb small{display:block;font-size:15px;font-weight:600;opacity:.9}
+.start{display:grid;gap:12px;justify-items:center;text-align:center;padding:34px 20px}
+.start svg{width:84px;height:84px}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+</style>
+<header class="top">
+  <button class="back" id="back" aria-label="Back" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="ttl" id="ttl">Adanu's Guitar</div>
+  <span class="capo-badge" id="capoBadge" hidden></span>
+  <button class="mic" id="mic" aria-label="Microphone"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span id="micTxt">Tap to listen</span></button>
+</header>
+<main id="view"><p class="soft">Loading…</p></main>
+
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
